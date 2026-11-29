@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact dashboard — Awaaz Sahayak</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1B2D;--ink-2:#2B3A4F;--muted:#5F6D82;--line:#E6E1D8;--paper:#FAF7F2;--card:#fff;--saffron:#F26B1D;--green:#138A5B;--green-soft:#E7F5EE;--indigo:#2E3A8C}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans","Mukta",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:rgba(250,247,242,.9)}
+.top-in,.main{max-width:1100px;margin:0 auto;padding:0 24px}
+.top-in{height:64px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;font-weight:800}
+.brand img{width:32px;height:32px;border-radius:9px}
+.grow{flex:1}
+.btn{text-decoration:none;font-weight:700;font-size:14px;background:var(--saffron);color:#fff;border-radius:999px;padding:10px 16px}
+.main{padding-top:36px;padding-bottom:60px}
+h1{font-size:34px;letter-spacing:-1px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:b 1.6s infinite}@keyframes b{50%{opacity:.3}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.05)}
+.kpi span{font-size:13px;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:36px;letter-spacing:-1px;margin-top:6px}
+.kpi small{color:var(--muted);font-size:12.5px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+h2{font-size:17px;margin:0 0 16px}
+.bar{display:grid;grid-template-columns:170px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar .t{height:12px;border-radius:999px;background:#F1ECE3;overflow:hidden}
+.bar .f{height:100%;border-radius:999px;background:var(--saffron);transition:width .6s}
+.bar.g .f{background:var(--indigo)}
+.bar b{text-align:right}
+.empty{color:var(--muted);font-size:14px}
+.note{margin-top:20px;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><a class="brand" href="/"><img src="/static/icon.svg" alt="">Awaaz Sahayak</a><div class="grow"></div><a class="btn" href="/app">🎙️ Open app</a></div></div>
+<div class="main">
+  <div class="live"><i></i>Live · refreshes every 10 s</div>
+  <h1>Impact dashboard</h1>
+  <p class="sub">Anonymous counters only: no words, names, phone numbers or IP addresses are stored.</p>
+  <div class="kpis">
+    <div class="card kpi"><span>Questions answered</span><b id="q">—</b><small id="up"></small></div>
+    <div class="card kpi"><span>Found ≥1 eligible scheme</span><b id="m">—</b><small>target 80%</small></div>
+    <div class="card kpi"><span>Rated helpful</span><b id="h">—</b><small id="fb"></small></div>
+    <div class="card kpi"><span>Needed a follow-up question</span><b id="f">—</b><small>missing age or work</small></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Most matched schemes</h2><div id="schemes"></div></div>
+    <div class="card"><h2>Questions by language</h2><div id="langs"></div><h2 style="margin-top:24px">Who is asking</h2><div id="needs"></div></div>
+  </div>
+  <p class="note">The success metric in our launch plan is the share of users who visit a CSC centre, bank or portal to apply within 30 days, tracked in the pilot through CSC referral codes.</p>
+</div>
+<script>
+const NAMES={"pm-kisan":"PM-KISAN","pmfby":"PM Fasal Bima","kcc":"Kisan Credit Card","pmjay":"Ayushman Bharat","ujjwala":"Ujjwala (LPG)","pmay-g":"PM Awas – Gramin","pmjjby":"PM Jeevan Jyoti","pmsby":"PM Suraksha Bima","apy":"Atal Pension","ignoaps":"Old-age pension","pmmvy":"PM Matru Vandana","ssy":"Sukanya Samriddhi","pm-vishwakarma":"PM Vishwakarma","ladki-bahin":"Ladki Bahin (MH)"};
+const LANG={hi:"हिंदी (Hindi)",mr:"मराठी (Marathi)",en:"English",gu:"ગુજરાતી (Gujarati)",bn:"বাংলা (Bengali)",ta:"தமிழ் (Tamil)",te:"తెలుగు (Telugu)"};
+const NEED={farmer:"Farmers",senior:"Seniors",pregnant:"Pregnant women",artisan:"Artisans",girl_child:"Parents of girls",poor:"Low-income"};
+const fmt=n=>new Intl.NumberFormat("en-IN").format(n);
+function bars(el,rows,cls=""){
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  el.innerHTML=rows.length?rows.map(([k,v])=>`<div class="bar ${cls}"><span>${k}</span><div class="t"><div class="f" style="width:${100*v/max}%"></div></div><b>${fmt(v)}</b></div>`).join(""):'<p class="empty">No data yet. Ask the assistant a question to see this fill up.</p>';
+}
+async function load(){
+  try{
+    const s=await (await fetch("/api/stats")).json();
+    q.textContent=fmt(s.queries); up.textContent=`since server start · ${s.uptime_hours} h`;
+    m.textContent=s.match_rate==null?"—":s.match_rate+"%";
+    const fbn=s.feedback.up+s.feedback.down;
+    h.textContent=s.helpful_rate==null?"—":s.helpful_rate+"%"; fb.textContent=`${fmt(fbn)} rating${fbn===1?"":"s"}`;
+    f.textContent=s.queries?Math.round(100*s.follow_ups/s.queries)+"%":"—";
+    bars(schemes,s.top_schemes.map(([k,v])=>[NAMES[k]||k,v]));
+    bars(langs,Object.entries(s.by_lang).map(([k,v])=>[LANG[k]||k,v]).sort((a,b)=>b[1]-a[1]),"g");
+    bars(needs,Object.entries(s.by_need).map(([k,v])=>[NEED[k]||k,v]).sort((a,b)=>b[1]-a[1]),"g");
+  }catch(e){}
+}
+load(); setInterval(load,10000);
+</script>
+</body>
+</html>

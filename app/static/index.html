@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B2D">
+<meta name="description" content="Awaaz Sahayak — speak in Hindi, Marathi or English and hear which government schemes you qualify for.">
+<title>Awaaz Sahayak — Voice guide to government schemes</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F1B2D; --ink-2:#2B3A4F; --muted:#66748A; --line:#E6E1D8; --line-2:#EFEBE3;
+  --paper:#FAF7F2; --card:#FFFFFF; --saffron:#F26B1D; --saffron-2:#FF8A3D; --saffron-soft:#FFF1E6;
+  --green:#138A5B; --green-soft:#E7F5EE; --indigo:#2E3A8C; --indigo-soft:#EEF0FB;
+  --radius:20px; --shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.06);
+  --shadow-lg:0 2px 4px rgba(15,27,45,.04),0 24px 60px rgba(15,27,45,.10);
+  --font:"Plus Jakarta Sans","Mukta","Noto Sans Gujarati","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-deva:"Mukta","Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+:lang(hi) body, :lang(mr) body{font-family:var(--font-deva)}
+:lang(gu) body{font-family:"Noto Sans Gujarati",var(--font)} :lang(bn) body{font-family:"Noto Sans Bengali",var(--font)}
+:lang(ta) body{font-family:"Noto Sans Tamil",var(--font)} :lang(te) body{font-family:"Noto Sans Telugu",var(--font)}
+:lang(gu) .panel h1,:lang(bn) .panel h1,:lang(ta) .panel h1,:lang(te) .panel h1{font-family:inherit;letter-spacing:0;line-height:1.3}
+:lang(ta) .panel h1{font-size:28px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:10px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line-2)}
+.top-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--saffron),#E0480F);display:grid;place-items:center;box-shadow:0 6px 16px rgba(242,107,29,.35)}
+.logo svg{width:20px;height:20px}
+.brand b{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;font-weight:800;letter-spacing:-.3px}
+.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:-3px}
+.spacer{flex:1}
+.langsel{position:relative;display:flex;align-items:center}
+.langsel svg{position:absolute;left:12px;width:16px;height:16px;pointer-events:none;color:var(--ink-2)}
+.langsel select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B3A4F' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/14px;border-radius:999px;padding:8px 32px 8px 34px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;min-height:40px}
+.langsel select:hover{border-color:#D5CEC2}
+.langrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -4px 0;padding:2px 4px}
+.langrow::-webkit-scrollbar{display:none}
+.langrow button{flex:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#E8ECF3;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600}
+.langrow button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.ghost:hover{border-color:#D5CEC2}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:28px 24px 40px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:960px){.wrap{grid-template-columns:1fr;padding:18px 16px 32px;gap:20px}}
+
+/* ---------- voice panel ---------- */
+.panel{position:sticky;top:86px;background:var(--ink);color:#fff;border-radius:28px;padding:32px 28px 26px;overflow:hidden;box-shadow:var(--shadow-lg)}
+@media (max-width:960px){.panel{position:relative;top:0;padding:26px 20px 22px}}
+.panel::before{content:"";position:absolute;inset:-40% -30% auto auto;width:420px;height:420px;background:radial-gradient(circle,rgba(242,107,29,.35),transparent 65%);pointer-events:none}
+.panel::after{content:"";position:absolute;inset:auto auto -45% -35%;width:380px;height:380px;background:radial-gradient(circle,rgba(46,58,140,.55),transparent 65%);pointer-events:none}
+.panel>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#FFD2B3;background:rgba(242,107,29,.14);border:1px solid rgba(242,107,29,.3);padding:6px 12px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+.panel h1{font-family:"Plus Jakarta Sans","Mukta",sans-serif;font-size:34px;line-height:1.15;letter-spacing:-.8px;margin:16px 0 10px;font-weight:800}
+:lang(hi) .panel h1,:lang(mr) .panel h1{font-family:var(--font-deva);font-size:36px;letter-spacing:0;line-height:1.25}
+.panel h1 em{font-style:normal;background:linear-gradient(90deg,#FFB27A,var(--saffron-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel p.sub{color:#B9C3D3;margin:0 0 6px;font-size:15.5px}
+
+.orb-zone{display:grid;place-items:center;padding:30px 0 18px}
+.orb{position:relative;width:168px;height:168px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#FF9A55,var(--saffron) 45%,#D9480F);box-shadow:0 18px 40px rgba(242,107,29,.45),inset 0 -8px 20px rgba(0,0,0,.15),inset 0 6px 14px rgba(255,255,255,.25);display:grid;place-items:center;transition:transform .2s ease}
+.orb:hover{transform:scale(1.03)}.orb:active{transform:scale(.97)}
+.orb svg{width:58px;height:58px;color:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,138,61,.45);opacity:0;pointer-events:none}
+.orb.listening{background:radial-gradient(circle at 35% 30%,#5BE3A8,var(--green) 50%,#0B6A45);box-shadow:0 18px 40px rgba(19,138,91,.5),inset 0 -8px 20px rgba(0,0,0,.15)}
+.orb.listening .ring{border-color:rgba(61,220,151,.55);animation:ring 2.2s cubic-bezier(.2,.6,.3,1) infinite}
+.orb.listening .ring:nth-child(2){animation-delay:.7s}.orb.listening .ring:nth-child(3){animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+.orb.thinking{animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.95);filter:brightness(1.1)}}
+
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;margin-top:20px}
+.wave i{width:4px;height:6px;border-radius:4px;background:#3B4A63;transition:background .3s}
+.listening-on .wave i{background:#3DDC97;animation:wave 1s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
+@keyframes wave{0%,100%{height:6px}50%{height:26px}}
+.status{min-height:48px;text-align:center;margin-top:10px;font-size:16px;color:#DCE3EE;font-weight:500}
+.status q{display:block;color:#fff;font-size:17px;quotes:"“" "”"}
+
+.composer{display:flex;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:6px;margin-top:6px}
+.composer input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;font-size:15.5px;padding:10px 10px;outline:none}
+.composer input::placeholder{color:#8A97AC}
+.send{border:0;width:44px;border-radius:12px;background:#fff;color:var(--ink);display:grid;place-items:center}
+.send svg{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#DCE3EE;border-radius:999px;padding:7px 12px;font-size:13.5px;text-align:left;transition:.2s}
+.chip:hover{background:rgba(255,255,255,.12);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#9FB0C8}
+.trust span{display:flex;align-items:center;gap:6px}
+.trust svg{width:14px;height:14px;color:#3DDC97}
+
+/* ---------- conversation ---------- */
+.thread{display:flex;flex-direction:column;gap:18px;min-height:200px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px 32px;box-shadow:var(--shadow)}
+.empty h2{font-size:24px;letter-spacing:-.4px;margin:0 0 6px}
+.empty>p{color:var(--muted);margin:0 0 26px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:640px){.how{grid-template-columns:1fr}.empty{padding:26px 20px}}
+.how div{background:var(--paper);border:1px solid var(--line-2);border-radius:18px;padding:18px}
+.how b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--saffron-soft);color:var(--saffron);font-size:15px;margin-bottom:12px}
+.how div:nth-child(2) b{background:var(--indigo-soft);color:var(--indigo)}
+.how div:nth-child(3) b{background:var(--green-soft);color:var(--green)}
+.how h3{margin:0 0 4px;font-size:16px}
+.how p{margin:0;color:var(--muted);font-size:14.5px}
+.cover{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.cover span{font-size:13px;font-weight:600;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+
+.msg-user{align-self:flex-end;max-width:85%;background:var(--ink);color:#fff;padding:14px 18px;border-radius:20px 20px 6px 20px;font-size:16px;box-shadow:var(--shadow);animation:in .35s ease both}
+.msg-user small{display:block;font-size:11.5px;color:#9FB0C8;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2px}
+.reply{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.reply-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.avatar{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--saffron),#E0480F);display:grid;place-items:center}
+.avatar svg{width:16px;height:16px}
+.reply-head b{font-size:15px}
+.reply-head .count{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-soft);padding:5px 10px;border-radius:999px}
+.reply .intro{margin:0 0 16px;color:var(--ink-2);font-size:15.5px}
+.cards{display:grid;gap:12px}
+.scheme{border:1px solid var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,#fff,#FFFCF8);transition:border-color .2s,box-shadow .2s;animation:in .5s ease both}
+.scheme:hover{border-color:#DCCFBC;box-shadow:0 6px 18px rgba(15,27,45,.06)}
+.scheme:nth-child(2){animation-delay:.08s}.scheme:nth-child(3){animation-delay:.16s}
+.s-top{display:flex;gap:14px;align-items:flex-start}
+.s-icon{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:var(--saffron-soft)}
+.s-top h3{margin:2px 0 4px;font-size:17.5px;line-height:1.3;letter-spacing:-.2px}
+.s-top p{margin:0;color:var(--ink-2);font-size:15px}
+.rank{flex:none;margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:3px 7px}
+.s-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media (max-width:640px){.s-meta{grid-template-columns:1fr}}
+.s-meta div{background:var(--paper);border-radius:14px;padding:12px 14px}
+.s-meta h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.docs{display:flex;flex-wrap:wrap;gap:6px}
+.docs span{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;display:flex;gap:5px;align-items:center}
+.docs span::before{content:"✓";color:var(--green);font-weight:700}
+.s-meta p{margin:0;font-size:14px;color:var(--ink-2)}
+.s-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.s-foot a{font-size:13.5px;font-weight:600;color:var(--indigo);text-decoration:none;display:flex;align-items:center;gap:4px}
+.s-foot a:hover{text-decoration:underline}
+.follow{margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:var(--indigo-soft);border-radius:14px;padding:12px 14px;color:var(--indigo);font-size:15px;font-weight:500}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.act{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.act:hover{border-color:#D5CEC2}
+.act svg{width:15px;height:15px}
+.typing{display:flex;gap:5px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;width:max-content;box-shadow:var(--shadow)}
+.typing i{width:8px;height:8px;border-radius:50%;background:#B8C1CF;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+footer{max-width:1200px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+a.act{text-decoration:none}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0 58px}
+@media (max-width:640px){.why{margin-left:0}}
+.why span{font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-soft);border-radius:999px;padding:4px 10px}
+.why span::before{content:"✓ "}
+.s-foot{gap:14px;align-items:center}
+.call{margin-right:auto;font-size:13.5px;font-weight:700;color:#fff!important;background:var(--green);border-radius:999px;padding:7px 14px;text-decoration:none!important}
+.fb{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--muted)}
+.fb button{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:34px;font-size:16px}
+.fb button:hover{border-color:#D5CEC2}.fb.done button{opacity:.4;pointer-events:none}.fb.done button.on{opacity:1;border-color:var(--green);background:var(--green-soft)}
+.navlink{font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:10px}
+.navlink:hover{background:#EFEAE1}
+@media (max-width:760px){.navlink{display:none}}
+@media (max-width:560px){
+  .top-in{padding:10px 14px;gap:10px}
+  .brand small,#resetTxt{display:none}
+  .brand b{font-size:16px;white-space:nowrap}
+  .logo{width:32px;height:32px}
+  .langsel select{padding:7px 28px 7px 30px;font-size:13px}
+  .langsel svg{left:10px}
+  .ghost{padding:8px 10px}
+  .orb{width:140px;height:140px}
+  .panel h1{font-size:28px}
+  :lang(hi) .panel h1,:lang(mr) .panel h1{font-size:30px}
+  .reply{padding:16px}
+  .msg-user{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Awaaz Sahayak home">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>
+      <span><b>Awaaz Sahayak</b><small id="brandSub">आवाज़ से योजना</small></span>
+    </a>
+    <div class="spacer"></div>
+    <a class="navlink" href="/#how">How it works</a><a class="navlink" href="/stats">Impact</a>
+    <label class="langsel"><span class="sr">Language</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <select id="langSel"><option value="hi">हिंदी</option><option value="mr">मराठी</option><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select></label>
+    <button class="ghost" id="reset" title="New conversation">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span id="resetTxt">नया</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="panel listening-off" id="panel" aria-label="Voice input">
+    <span class="pill"><span class="dot"></span><span id="pillTxt">7 भारतीय भाषाएं</span></span>
+    <h1 id="hero">बोलिए, और जानिए <em>आपको कौन‑सी योजना</em> मिल सकती है</h1>
+    <p class="sub" id="heroSub">कोई फॉर्म नहीं, पढ़ने की ज़रूरत नहीं। बस अपनी बात बताइए।</p>
+    <div class="langrow" id="langRow" role="group" aria-label="Language"><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button><button type="button" data-lang="mr" aria-pressed="false">मराठी</button><button type="button" data-lang="en" aria-pressed="false">English</button><button type="button" data-lang="gu" aria-pressed="false">ગુજરાતી</button><button type="button" data-lang="bn" aria-pressed="false">বাংলা</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button><button type="button" data-lang="te" aria-pressed="false">తెలుగు</button></div>
+
+    <div class="orb-zone">
+      <button class="orb" id="mic" aria-label="Tap to speak">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>
+      </button>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+
+    <form class="composer" id="form" autocomplete="off">
+      <label class="sr" for="txt">Type your question</label>
+      <input id="txt" />
+      <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <div class="chips" id="examples"></div>
+
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg><span id="t1">सरकारी जानकारी पर आधारित</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg><span id="t2">लॉगिन नहीं</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg><span id="t3">मुफ़्त</span></span>
+    </div>
+  </section>
+
+  <main class="thread" id="thread" aria-live="polite"></main>
+</div>
+
+<footer>
+  <span id="foot"></span>
+  <span>Awaaz Sahayak · Free, private, made for India</span>
+</footer>
+
+<script>
+const PILL="हिंदी · मराठी · English · ગુજરાતી · বাংলা · தமிழ் · తెలుగు";
+const UI = {
+  hi:{speech:"hi-IN",call:"कॉल करें",csc:"नज़दीकी CSC केंद्र",help:"क्या यह मददगार था?",thanks:"धन्यवाद!",brand:"आवाज़ से योजना",reset:"नया",pill:"7 भारतीय भाषाएं",
+    hero:'बोलिए, और जानिए <em>आपको कौन‑सी योजना</em> मिल सकती है',sub:"कोई फॉर्म नहीं, पढ़ने की ज़रूरत नहीं। बस अपनी बात बताइए।",
+    tap:"माइक दबाइए और बोलिए",listening:"सुन रहा हूं… बोलिए",thinking:"योजनाएं ढूंढ रहा हूं…",ph:"या यहां लिखें…",
+    nomic:"इस ब्राउज़र में आवाज़ नहीं चलती। Chrome इस्तेमाल करें या नीचे लिखें।",retry:"ठीक से सुनाई नहीं दिया, कृपया फिर से बोलिए।",retry2:"आवाज़ साफ़ नहीं आ रही। नीचे लिख दीजिए या कोई उदाहरण चुनिए।",
+    perm:"माइक की अनुमति दीजिए, फिर दोबारा दबाइए।",net:"नेटवर्क की समस्या, फिर कोशिश करें।",
+    t1:"सरकारी जानकारी पर आधारित",t2:"लॉगिन नहीं",t3:"मुफ़्त",
+    you:"आप",bot:"सहायक",found:n=>`${n} योजना मिली`,docs:"ज़रूरी कागज़",apply:"आवेदन कहां करें",open:"आधिकारिक वेबसाइट",
+    listen:"फिर से सुनें",copy:"कॉपी करें",copied:"कॉपी हो गया",share:"WhatsApp पर भेजें",
+    eTitle:"नमस्ते! मैं आपकी सरकारी योजना ढूंढने में मदद करूंगा।",eSub:"अपनी स्थिति बताइए: आप कौन हैं, उम्र क्या है, और कैसी मदद चाहिए।",
+    how:[["बोलिए","अपनी भाषा में, जैसे पड़ोसी से बात करते हैं।"],["हम जांचेंगे","उम्र, काम और ज़रूरत के हिसाब से पात्रता।"],["सुनिए","कौन‑सी योजना, कौन‑से कागज़, कहां जाना है।"]],
+    cover:["किसान","इलाज","पेंशन","घर","गैस","बीमा","महिलाएं","कारीगर"],
+    ex:["मेरी फसल बारिश से बर्बाद हो गई, मैं 45 साल का किसान हूं","मेरे पिताजी 72 साल के हैं, उनका ऑपरेशन होना है","हमारे घर में गैस नहीं है, चूल्हे पर खाना बनाती हूं"],
+    foot:"जानकारी मार्गदर्शन के लिए है। आवेदन से पहले सरकारी वेबसाइट या CSC केंद्र पर पुष्टि करें।"},
+  mr:{speech:"mr-IN",call:"कॉल करा",csc:"जवळचे CSC केंद्र",help:"हे उपयुक्त होते का?",thanks:"धन्यवाद!",brand:"आवाजातून योजना",reset:"नवीन",pill:"7 भारतीय भाषा",
+    hero:'बोला, आणि जाणून घ्या <em>तुम्हाला कोणती योजना</em> मिळू शकते',sub:"फॉर्म नाही, वाचायची गरज नाही. फक्त तुमची गोष्ट सांगा.",
+    tap:"माइक दाबा आणि बोला",listening:"ऐकतोय… बोला",thinking:"योजना शोधतोय…",ph:"किंवा इथे लिहा…",
+    nomic:"या ब्राउझरमध्ये आवाज चालत नाही. Chrome वापरा किंवा खाली लिहा.",retry:"नीट ऐकू आले नाही, कृपया पुन्हा बोला.",retry2:"आवाज स्पष्ट येत नाही. खाली लिहा किंवा एखादे उदाहरण निवडा.",
+    perm:"माइकची परवानगी द्या, मग पुन्हा दाबा.",net:"नेटवर्कची अडचण, पुन्हा प्रयत्न करा.",
+    t1:"सरकारी माहितीवर आधारित",t2:"लॉगिन नाही",t3:"मोफत",
+    you:"तुम्ही",bot:"सहायक",found:n=>`${n} योजना सापडल्या`,docs:"लागणारी कागदपत्रे",apply:"अर्ज कुठे करावा",open:"अधिकृत संकेतस्थळ",
+    listen:"पुन्हा ऐका",copy:"कॉपी करा",copied:"कॉपी झाले",share:"WhatsApp वर पाठवा",
+    eTitle:"नमस्कार! मी तुमची सरकारी योजना शोधायला मदत करेन.",eSub:"तुमची परिस्थिती सांगा: तुम्ही कोण आहात, वय किती, आणि कोणती मदत हवी आहे.",
+    how:[["बोला","तुमच्या भाषेत, शेजाऱ्याशी बोलता तसे."],["आम्ही तपासू","वय, काम आणि गरजेनुसार पात्रता."],["ऐका","कोणती योजना, कोणती कागदपत्रे, कुठे जायचे."]],
+    cover:["शेतकरी","उपचार","पेन्शन","घर","गॅस","विमा","महिला","कारागीर"],
+    ex:["माझी आई 72 वर्षांची आहे, तिला ऑपरेशन करायचे आहे","मी गरोदर आहे, वय 24","मी शेतकरी आहे, गारपिटीने पीक खराब झाले"],
+    foot:"ही माहिती मार्गदर्शनासाठी आहे. अर्ज करण्यापूर्वी अधिकृत संकेतस्थळ किंवा CSC केंद्रात खात्री करा."},
+  en:{speech:"en-IN",call:"Call",csc:"Nearest CSC centre",help:"Was this helpful?",thanks:"Thank you!",brand:"Schemes, by voice",reset:"New",pill:"7 Indian languages",
+    hero:'Speak, and find out <em>which schemes you qualify for</em>',sub:"No forms. No reading. Just tell us your situation.",
+    tap:"Tap the mic and speak",listening:"Listening… go ahead",thinking:"Finding schemes for you…",ph:"Or type here…",
+    nomic:"Voice isn’t supported in this browser. Use Chrome, or type below.",retry:"I didn’t catch that. Please speak again.",retry2:"Your voice isn’t coming through clearly. Type below or pick an example.",
+    perm:"Please allow microphone access, then tap again.",net:"Network problem. Please try again.",
+    t1:"Based on official scheme data",t2:"No login",t3:"Free",
+    you:"You",bot:"Sahayak",found:n=>`${n} scheme${n>1?"s":""} found`,docs:"Documents to carry",apply:"Where to apply",open:"Official website",
+    listen:"Listen again",copy:"Copy",copied:"Copied",share:"Send on WhatsApp",
+    eTitle:"Namaste! I’ll help you find the government schemes you can get.",eSub:"Tell me your situation: who it’s for, their age, and what help you need.",
+    how:[["Speak","In your own language, the way you’d tell a neighbour."],["We check","Eligibility by age, work and need, from official rules."],["Listen","Which schemes, which documents, and where to go."]],
+    cover:["Farmers","Health","Pension","Housing","Gas","Insurance","Women","Artisans"],
+    ex:["I am a tailor, 35 years old, need a loan for tools","My daughter is 5, I want to save for her education","I’m 28 and do daily wage work, what about my old age?"],
+    foot:"Information is for guidance. Confirm on the official website or at a CSC centre before applying."}
+};
+Object.assign(UI,{
+  gu:{speech:"gu-IN",call:"કૉલ કરો",csc:"નજીકનું CSC કેન્દ્ર",help:"શું આ મદદરૂપ હતું?",thanks:"આભાર!",brand:"અવાજથી યોજના",reset:"નવું",pill:"7 ભારતીય ભાષાઓ",
+    hero:'બોલો, અને જાણો <em>તમને કઈ યોજના</em> મળી શકે છે',sub:"કોઈ ફોર્મ નહીં, વાંચવાની જરૂર નહીં. બસ તમારી વાત કહો.",
+    tap:"માઇક દબાવો અને બોલો",listening:"સાંભળું છું… બોલો",thinking:"યોજનાઓ શોધું છું…",ph:"અથવા અહીં લખો…",
+    nomic:"આ બ્રાઉઝરમાં અવાજ ચાલતો નથી. Chrome વાપરો અથવા નીચે લખો.",retry:"બરાબર સંભળાયું નહીં, કૃપા કરીને ફરી બોલો.",retry2:"અવાજ સ્પષ્ટ આવતો નથી. નીચે લખો અથવા કોઈ ઉદાહરણ પસંદ કરો.",
+    perm:"માઇકની પરવાનગી આપો, પછી ફરી દબાવો.",net:"નેટવર્કની સમસ્યા, ફરી પ્રયાસ કરો.",
+    t1:"સરકારી માહિતી પર આધારિત",t2:"લૉગિન નહીં",t3:"મફત",
+    you:"તમે",bot:"સહાયક",found:n=>`${n} યોજના મળી`,docs:"જરૂરી દસ્તાવેજો",apply:"અરજી ક્યાં કરવી",open:"સત્તાવાર વેબસાઇટ",
+    listen:"ફરી સાંભળો",copy:"કૉપી કરો",copied:"કૉપી થયું",share:"WhatsApp પર મોકલો",
+    eTitle:"નમસ્તે! હું તમને સરકારી યોજના શોધવામાં મદદ કરીશ.",eSub:"તમારી સ્થિતિ કહો: આ કોના માટે છે, ઉંમર કેટલી છે, અને કેવી મદદ જોઈએ.",
+    how:[["બોલો","તમારી ભાષામાં, જેમ પડોશીને કહો તેમ."],["અમે તપાસીશું","ઉંમર, કામ અને જરૂરિયાત મુજબ પાત્રતા."],["સાંભળો","કઈ યોજના, કયા દસ્તાવેજ, ક્યાં જવું."]],
+    cover:["ખેડૂત","સારવાર","પેન્શન","ઘર","ગેસ","વીમો","મહિલાઓ","કારીગર"],
+    ex:["મારો પાક વરસાદથી બગડી ગયો, હું 45 વર્ષનો ખેડૂત છું","મારા પિતા 72 વર્ષના છે, તેમનું ઓપરેશન કરાવવું છે","હું સગર્ભા છું, ઉંમર 24"],
+    foot:"માહિતી માર્ગદર્શન માટે છે. અરજી પહેલાં સત્તાવાર વેબસાઇટ અથવા CSC કેન્દ્ર પર ખાતરી કરો."},
+  bn:{speech:"bn-IN",call:"কল করুন",csc:"নিকটতম CSC কেন্দ্র",help:"এটি কি কাজে লাগল?",thanks:"ধন্যবাদ!",brand:"কণ্ঠে প্রকল্প",reset:"নতুন",pill:"7টি ভারতীয় ভাষা",
+    hero:'বলুন, আর জেনে নিন <em>আপনি কোন প্রকল্প</em> পেতে পারেন',sub:"কোনো ফর্ম নেই, পড়ার দরকার নেই। শুধু আপনার কথা বলুন।",
+    tap:"মাইক টিপুন আর বলুন",listening:"শুনছি… বলুন",thinking:"প্রকল্প খুঁজছি…",ph:"অথবা এখানে লিখুন…",
+    nomic:"এই ব্রাউজারে কণ্ঠস্বর চলে না। Chrome ব্যবহার করুন বা নিচে লিখুন।",retry:"ঠিক শুনতে পাইনি, অনুগ্রহ করে আবার বলুন।",retry2:"আওয়াজ স্পষ্ট আসছে না। নিচে লিখুন বা একটি উদাহরণ বেছে নিন।",
+    perm:"মাইকের অনুমতি দিন, তারপর আবার টিপুন।",net:"নেটওয়ার্কের সমস্যা, আবার চেষ্টা করুন।",
+    t1:"সরকারি তথ্যের ভিত্তিতে",t2:"লগইন নেই",t3:"বিনামূল্যে",
+    you:"আপনি",bot:"সহায়ক",found:n=>`${n}টি প্রকল্প পাওয়া গেছে`,docs:"প্রয়োজনীয় কাগজপত্র",apply:"কোথায় আবেদন করবেন",open:"সরকারি ওয়েবসাইট",
+    listen:"আবার শুনুন",copy:"কপি করুন",copied:"কপি হয়েছে",share:"WhatsApp-এ পাঠান",
+    eTitle:"নমস্কার! সরকারি প্রকল্প খুঁজে পেতে আমি আপনাকে সাহায্য করব।",eSub:"আপনার অবস্থা বলুন: কার জন্য, বয়স কত, আর কী সাহায্য দরকার।",
+    how:[["বলুন","নিজের ভাষায়, যেমন প্রতিবেশীকে বলেন।"],["আমরা যাচাই করব","বয়স, কাজ ও প্রয়োজন অনুযায়ী যোগ্যতা।"],["শুনুন","কোন প্রকল্প, কোন কাগজ, কোথায় যেতে হবে।"]],
+    cover:["কৃষক","চিকিৎসা","পেনশন","বাড়ি","গ্যাস","বিমা","মহিলা","কারিগর"],
+    ex:["বৃষ্টিতে আমার ফসল নষ্ট হয়ে গেছে, আমি 45 বছরের কৃষক","আমার বাবার বয়স 72, ওঁর অপারেশন করাতে হবে","আমি গর্ভবতী, বয়স 24"],
+    foot:"তথ্য শুধু পথনির্দেশের জন্য। আবেদনের আগে সরকারি ওয়েবসাইটে বা CSC কেন্দ্রে নিশ্চিত হয়ে নিন।"},
+  ta:{speech:"ta-IN",call:"அழைக்கவும்",csc:"அருகிலுள்ள CSC மையம்",help:"இது உதவியாக இருந்ததா?",thanks:"நன்றி!",brand:"குரலில் திட்டங்கள்",reset:"புதிது",pill:"7 இந்திய மொழிகள்",
+    hero:'பேசுங்கள், <em>உங்களுக்கு எந்தத் திட்டம்</em> கிடைக்கும் என்று அறியுங்கள்',sub:"படிவம் இல்லை, படிக்கத் தேவையில்லை. உங்கள் நிலையைச் சொன்னால் போதும்.",
+    tap:"மைக்கைத் தொட்டுப் பேசுங்கள்",listening:"கேட்கிறேன்… பேசுங்கள்",thinking:"திட்டங்களைத் தேடுகிறேன்…",ph:"அல்லது இங்கே எழுதுங்கள்…",
+    nomic:"இந்த உலாவியில் குரல் வசதி இல்லை. Chrome பயன்படுத்துங்கள் அல்லது கீழே எழுதுங்கள்.",retry:"சரியாகக் கேட்கவில்லை, மீண்டும் பேசுங்கள்.",retry2:"குரல் தெளிவாக இல்லை. கீழே எழுதுங்கள் அல்லது ஓர் உதாரணத்தைத் தேர்ந்தெடுங்கள்.",
+    perm:"மைக் அனுமதி கொடுத்து, மீண்டும் தொடுங்கள்.",net:"இணையச் சிக்கல், மீண்டும் முயலுங்கள்.",
+    t1:"அரசுத் தகவல் அடிப்படையில்",t2:"உள்நுழைவு இல்லை",t3:"இலவசம்",
+    you:"நீங்கள்",bot:"சகாயக்",found:n=>`${n} திட்டங்கள் கிடைத்தன`,docs:"தேவையான ஆவணங்கள்",apply:"எங்கே விண்ணப்பிப்பது",open:"அதிகாரப்பூர்வ இணையதளம்",
+    listen:"மீண்டும் கேளுங்கள்",copy:"நகலெடு",copied:"நகலெடுக்கப்பட்டது",share:"WhatsApp-ல் அனுப்பு",
+    eTitle:"வணக்கம்! அரசுத் திட்டங்களைக் கண்டறிய நான் உதவுகிறேன்.",eSub:"உங்கள் நிலையைச் சொல்லுங்கள்: யாருக்கு, வயது என்ன, என்ன உதவி தேவை.",
+    how:[["பேசுங்கள்","உங்கள் மொழியில், அண்டை வீட்டாரிடம் சொல்வது போல."],["நாங்கள் சரிபார்ப்போம்","வயது, வேலை, தேவைக்கேற்ப தகுதி."],["கேளுங்கள்","எந்தத் திட்டம், என்ன ஆவணம், எங்கே போவது."]],
+    cover:["விவசாயி","சிகிச்சை","ஓய்வூதியம்","வீடு","எரிவாயு","காப்பீடு","பெண்கள்","கைவினைஞர்"],
+    ex:["மழையால் என் பயிர் சேதமடைந்தது, நான் 45 வயது விவசாயி","என் அப்பாவுக்கு 72 வயது, அவருக்கு ஆபரேஷன் செய்ய வேண்டும்","நான் கர்ப்பிணி, வயது 24"],
+    foot:"இந்தத் தகவல் வழிகாட்டலுக்கு மட்டுமே. விண்ணப்பிக்கும் முன் அதிகாரப்பூர்வ இணையதளத்தில் அல்லது CSC மையத்தில் உறுதிசெய்யுங்கள்."},
+  te:{speech:"te-IN",call:"కాల్ చేయండి",csc:"సమీప CSC కేంద్రం",help:"ఇది ఉపయోగపడిందా?",thanks:"ధన్యవాదాలు!",brand:"గొంతుతో పథకాలు",reset:"కొత్తది",pill:"7 భారతీయ భాషలు",
+    hero:'మాట్లాడండి, <em>మీకు ఏ పథకం</em> వస్తుందో తెలుసుకోండి',sub:"ఫారమ్ లేదు, చదవాల్సిన అవసరం లేదు. మీ పరిస్థితి చెప్పండి చాలు.",
+    tap:"మైక్ నొక్కి మాట్లాడండి",listening:"వింటున్నాను… మాట్లాడండి",thinking:"పథకాలు వెతుకుతున్నాను…",ph:"లేదా ఇక్కడ రాయండి…",
+    nomic:"ఈ బ్రౌజర్‌లో వాయిస్ పనిచేయదు. Chrome వాడండి లేదా కింద రాయండి.",retry:"సరిగ్గా వినబడలేదు, దయచేసి మళ్లీ చెప్పండి.",retry2:"గొంతు స్పష్టంగా రావడం లేదు. కింద రాయండి లేదా ఒక ఉదాహరణ ఎంచుకోండి.",
+    perm:"మైక్ అనుమతి ఇచ్చి, మళ్లీ నొక్కండి.",net:"నెట్‌వర్క్ సమస్య, మళ్లీ ప్రయత్నించండి.",
+    t1:"ప్రభుత్వ సమాచారం ఆధారంగా",t2:"లాగిన్ లేదు",t3:"ఉచితం",
+    you:"మీరు",bot:"సహాయక్",found:n=>`${n} పథకాలు దొరికాయి`,docs:"కావలసిన పత్రాలు",apply:"ఎక్కడ దరఖాస్తు చేయాలి",open:"అధికారిక వెబ్‌సైట్",
+    listen:"మళ్లీ వినండి",copy:"కాపీ చేయండి",copied:"కాపీ అయింది",share:"WhatsApp లో పంపండి",
+    eTitle:"నమస్తే! ప్రభుత్వ పథకాలు కనుగొనడంలో నేను సహాయం చేస్తాను.",eSub:"మీ పరిస్థితి చెప్పండి: ఎవరి కోసం, వయసు ఎంత, ఏ సహాయం కావాలి.",
+    how:[["మాట్లాడండి","మీ భాషలో, పొరుగువారితో చెప్పినట్టు."],["మేము చూస్తాం","వయసు, పని, అవసరం ప్రకారం అర్హత."],["వినండి","ఏ పథకం, ఏ పత్రాలు, ఎక్కడికి వెళ్లాలి."]],
+    cover:["రైతులు","చికిత్స","పెన్షన్","ఇల్లు","గ్యాస్","బీమా","మహిళలు","చేతివృత్తులు"],
+    ex:["వర్షం వల్ల నా పంట నష్టపోయింది, నేను 45 ఏళ్ల రైతును","మా నాన్నకు 72 ఏళ్లు, ఆయనకు ఆపరేషన్ చేయించాలి","నేను గర్భిణీని, వయసు 24"],
+    foot:"ఈ సమాచారం మార్గదర్శనం కోసం మాత్రమే. దరఖాస్తు ముందు అధికారిక వెబ్‌సైట్ లేదా CSC కేంద్రంలో నిర్ధారించుకోండి."}
+});
+const LANGS=Object.keys(UI);
+const ICON={"pm-kisan":"🌾","pmfby":"🌧️","kcc":"💳","pmjay":"🏥","ujjwala":"🔥","pmay-g":"🏠","pmjjby":"🛡️","pmsby":"🩹","apy":"🪙","ignoaps":"👵","pmmvy":"🤱","ssy":"👧","pm-vishwakarma":"🛠️","ladki-bahin":"💐"};
+
+const $=s=>document.querySelector(s);
+let lang="hi", context="", fails=0, listening=false, rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const esc=s=>{const d=document.createElement("div");d.textContent=s??"";return d.innerHTML};
+
+function setStatus(html){$("#status").innerHTML=html}
+function renderEmpty(){
+  const u=UI[lang];
+  $("#thread").innerHTML=`<div class="empty"><h2>${esc(u.eTitle)}</h2><p>${esc(u.eSub)}</p>
+  <div class="how">${u.how.map((h,i)=>`<div><b>${i+1}</b><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join("")}</div>
+  <div class="cover">${u.cover.map(c=>`<span>${esc(c)}</span>`).join("")}</div></div>`;
+}
+function setLang(l){
+  lang=l; context=""; fails=0;
+  document.documentElement.lang=l;
+  document.querySelectorAll("#langRow button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  $("#langSel").value=l;
+  try{localStorage.setItem("awaaz-lang",l)}catch(e){}
+  const a=document.querySelector(`#langRow button[data-lang="${l}"]`); if(a&&a.scrollIntoView) a.scrollIntoView({block:"nearest",inline:"nearest"});
+  const u=UI[l];
+  $("#brandSub").textContent=u.brand; $("#resetTxt").textContent=u.reset; $("#pillTxt").textContent=u.pill;
+  $("#hero").innerHTML=u.hero; $("#heroSub").textContent=u.sub; $("#txt").placeholder=u.ph;
+  $("#t1").textContent=u.t1; $("#t2").textContent=u.t2; $("#t3").textContent=u.t3; $("#foot").textContent=u.foot;
+  setStatus(esc(SR?u.tap:u.nomic));
+  $("#examples").innerHTML=""; u.ex.forEach(e=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=e;b.onclick=()=>ask(e);$("#examples").appendChild(b)});
+  if(rec) rec.lang=u.speech;
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  renderEmpty();
+}
+document.querySelectorAll("#langRow button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$("#langSel").onchange=e=>setLang(e.target.value);
+$("#reset").onclick=()=>setLang(lang);
+
+function speak(text){
+  if(!("speechSynthesis" in window)||!text) return;
+  speechSynthesis.cancel();
+  const ut=new SpeechSynthesisUtterance(text.replace(/https?:\S+/g,""));
+  ut.lang=UI[lang].speech; ut.rate=.95;
+  const vs=speechSynthesis.getVoices();
+  const v=vs.find(v=>v.lang===ut.lang)||vs.find(v=>v.lang.toLowerCase().startsWith(lang));
+  if(v) ut.voice=v;
+  speechSynthesis.speak(ut);
+}
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged=()=>{};
+
+function addUser(text){
+  if($(".empty")) $("#thread").innerHTML="";
+  $("#thread").insertAdjacentHTML("beforeend",`<div class="msg-user"><small>${esc(UI[lang].you)}</small>${esc(text)}</div>`);
+}
+function addTyping(){ $("#thread").insertAdjacentHTML("beforeend",`<div class="typing" id="typing"><i></i><i></i><i></i></div>`); scrollEnd(); }
+function rmTyping(){ const t=$("#typing"); if(t) t.remove(); }
+function scrollEnd(){ const last=$("#thread").lastElementChild; if(last) last.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+
+function addReply(d){
+  const u=UI[lang], id="r"+Date.now(), n=d.schemes.length;
+  const cards=d.schemes.map((s,i)=>`
+    <article class="scheme">
+      <div class="s-top"><div class="s-icon" aria-hidden="true">${ICON[s.id]||"📄"}</div>
+        <div><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p></div><span class="rank">#${i+1}</span></div>
+      ${(s.reasons||[]).length?`<div class="why">${s.reasons.map(r=>`<span>${esc(r)}</span>`).join("")}</div>`:""}
+      <div class="s-meta">
+        <div><h4>${esc(u.docs)}</h4><div class="docs">${s.documents.split(/,|،/).map(x=>`<span>${esc(x.trim())}</span>`).join("")}</div></div>
+        <div><h4>${esc(u.apply)}</h4><p>${esc(s.apply)}</p></div>
+      </div>
+      <div class="s-foot">${s.helpline?`<a class="call" href="tel:${esc(s.helpline)}">📞 ${esc(u.call)} ${esc(s.helpline)}</a>`:""}<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(u.open)} <span aria-hidden="true">↗</span></a></div>
+    </article>`).join("");
+  const share=encodeURIComponent(d.answer+"\n\n— Awaaz Sahayak "+location.origin);
+  $("#thread").insertAdjacentHTML("beforeend",`
+   <div class="reply">
+     <div class="reply-head"><span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>
+       <b>${esc(u.bot)}</b>${n?`<span class="count">${esc(u.found(n))}</span>`:""}</div>
+     ${n?"":`<p class="intro">${esc(d.answer)}</p>`}
+     <div class="cards">${cards}</div>
+     ${d.follow_up&&n?`<div class="follow"><span aria-hidden="true">💬</span><span>${esc(d.follow_up)}</span></div>`:""}
+     <div class="actions">
+       <button class="act" id="${id}l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>${esc(u.listen)}</button>
+       ${n?`<a class="act" href="https://wa.me/?text=${share}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>${esc(u.share)}</a>`:""}
+       ${n?`<a class="act" href="https://www.google.com/maps/search/CSC+centre+near+me" target="_blank" rel="noopener">📍 ${esc(u.csc)}</a>`:""}
+       <button class="act" id="${id}c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>${esc(u.copy)}</span></button>
+       ${n?`<span class="fb" id="${id}f">${esc(u.help)} <button data-v="1" aria-label="Yes">👍</button><button data-v="0" aria-label="No">👎</button></span>`:""}
+     </div>
+   </div>`);
+  document.getElementById(id+"l").onclick=()=>speak(d.answer);
+  const fb=document.getElementById(id+"f");
+  if(fb) fb.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({helpful:b.dataset.v==="1"})}).catch(()=>{});
+    fb.classList.add("done"); b.classList.add("on"); fb.firstChild.textContent=u.thanks+" ";
+  });
+  document.getElementById(id+"c").onclick=e=>{navigator.clipboard?.writeText(d.answer);e.currentTarget.querySelector("span").textContent=u.copied};
+  scrollEnd();
+}
+
+async function ask(text){
+  text=(text||"").trim(); if(!text) return;
+  const u=UI[lang];
+  addUser(text); $("#txt").value="";
+  context=(context+" "+text).slice(-1500);
+  $("#mic").classList.add("thinking"); setStatus(esc(u.thinking)); addTyping();
+  try{
+    const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:context,lang})});
+    if(!r.ok) throw new Error(r.status);
+    const d=await r.json(); rmTyping(); addReply(d); speak(d.answer); setStatus(esc(u.tap)); fails=0;
+  }catch(e){ rmTyping(); setStatus(esc(u.net)); }
+  finally{ $("#mic").classList.remove("thinking"); }
+}
+
+function stopUI(){ listening=false; $("#mic").classList.remove("listening"); $("#panel").classList.replace("listening-on","listening-off"); }
+if(SR){
+  rec=new SR(); rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
+  let finalText="";
+  rec.onstart=()=>{finalText=""};
+  rec.onresult=e=>{
+    const t=Array.from(e.results).map(r=>r[0].transcript).join(" ");
+    setStatus(`<q>${esc(t)}</q>`);
+    if(e.results[e.results.length-1].isFinal) finalText=t;
+  };
+  rec.onend=()=>{
+    stopUI();
+    const u=UI[lang];
+    if(finalText && finalText.trim().split(/\s+/).length>=2){ ask(finalText); }
+    else if(finalText){ ask(finalText); }
+    else { fails++; setStatus(esc(fails>=2?u.retry2:u.retry)); if(fails>=2) $("#txt").focus(); }
+  };
+  rec.onerror=e=>{ stopUI(); if(e.error==="not-allowed"||e.error==="service-not-allowed") setStatus(esc(UI[lang].perm)); };
+}
+$("#mic").onclick=()=>{
+  const u=UI[lang];
+  if(!SR){ setStatus(esc(u.nomic)); $("#txt").focus(); return; }
+  if(listening){ rec.stop(); return; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  rec.lang=u.speech;
+  try{ rec.start(); }catch(_){ return; }
+  listening=true; $("#mic").classList.add("listening"); $("#panel").classList.replace("listening-off","listening-on");
+  setStatus(esc(u.listening));
+};
+$("#form").addEventListener("submit",e=>{e.preventDefault();ask($("#txt").value)});
+const qs=new URLSearchParams(location.search);
+let saved=null; try{saved=localStorage.getItem("awaaz-lang")}catch(e){}
+setLang(LANGS.includes(qs.get("lang"))?qs.get("lang"):(LANGS.includes(saved)?saved:"hi"));
+if(qs.get("q")) setTimeout(()=>ask(qs.get("q")),300);
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script>
+</body>
+</html>
